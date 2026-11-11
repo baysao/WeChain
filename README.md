@@ -27,7 +27,7 @@ The chain-first choice is recorded as a **strategic commitment** (owner decision
 
 ![WeChain — đường đi gate & fallback](docs/projects/wechain/diagram-gates.png)
 
-*Đường đi gate & fallback: gate nào fail (ops spike hoặc legal + validator-distribution) thì DB-first fallback kích hoạt tự động — sơ đồ tương tác: [docs/projects/wechain/diagram-gates.html](docs/projects/wechain/diagram-gates.html)*
+*Đường đi gate & fallback: gate nào fail (ops spike hoặc legal + validator-distribution) thì DB-first fallback kích hoạt tự động — ảnh: [docs/projects/wechain/diagram-gates.png](docs/projects/wechain/diagram-gates.png)*
 
 ## Why Stellar — Platform Comparison
 
@@ -35,7 +35,7 @@ Yêu cầu bất di bất dịch của WeChain: **mạng kín** (validator chỉ
 
 ![Vì sao chọn Stellar](docs/projects/wechain/diagram-platforms.png)
 
-*Tóm tắt kết luận — chi tiết pros/cons trong bảng bên dưới (sơ đồ tương tác: [docs/projects/wechain/diagram-platforms.html](docs/projects/wechain/diagram-platforms.html))*
+*Tóm tắt kết luận — chi tiết pros/cons trong bảng bên dưới (ảnh: [docs/projects/wechain/diagram-platforms.png](docs/projects/wechain/diagram-platforms.png))*
 
 | Platform | Điểm lợi (Pros) | Điểm hại (Cons) | Fit cho WeChain |
 |---|---|---|---|
