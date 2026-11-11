@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeChain — Lộ trình phase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f7f7f5;   /* bone */
+      --color-ink:     #1c2b3a;   /* navy-black */
+      --color-muted:   #44536b;   /* slate-navy */
+      --color-soft:    #5a6a82;
+      --color-accent:  #0B3D91;   /* primary navy */
+      --font-sans:     'Be Vietnam Pro', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Timeline · Diagram Design</p>
+    <h1>WeChain — lộ trình 6 phase, gate ở giữa đường</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wechain-phases-title wechain-phases-desc">
+        <title id="wechain-phases-title">WeChain — lộ trình 6 phase</title>
+        <desc id="wechain-phases-desc">Sáu phase xây dựng WeChain theo thứ tự: network và gateway trước, WeRWA live và anchoring sau, rồi truy xuất nguồn gốc, token hóa tài sản, và kết thúc bằng di dời về Data Center với HSM. Phase 1 và 2 có hard gate.</desc>
+        <defs></defs>
+
+        <rect width="100%" height="100%" fill="#f7f7f5"/>
+
+        <!-- axis unit note -->
+        <rect x="352" y="48" width="256" height="14" rx="2" fill="#f7f7f5"/>
+        <text x="480" y="58" fill="#5a6a82" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.14em">TRÌNH TỰ PHASE · KHÔNG THEO TỶ LỆ THỜI GIAN</text>
+
+        <!-- baseline -->
+        <line x1="80" y1="240" x2="880" y2="240" stroke="#c6cad2" stroke-width="1"/>
+
+        <!-- tick: pre-phase 0 note (ops spike before phase 1) -->
+        <text x="80" y="264" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace">gate 0: ops spike</text>
+        <line x1="80" y1="240" x2="80" y2="248" stroke="#c6cad2" stroke-width="1"/>
+
+        <!-- ══ Phase 1 (above, accent — exit gate) ══ -->
+        <line x1="152" y1="240" x2="152" y2="168" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <circle cx="152" cy="240" r="6" fill="#0B3D91"/>
+        <text x="152" y="128" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Phase 1 · Network + WEC + Gateway</text>
+        <text x="152" y="146" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">5 validators · 2-plane · internal-only</text>
+        <text x="152" y="160" fill="#0B3D91" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.06em">EXIT: /paul:discover VALIDATED</text>
+
+        <!-- ══ Phase 2 (below, accent — hard entry gates) ══ -->
+        <line x1="296" y1="240" x2="296" y2="312" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <circle cx="296" cy="240" r="6" fill="#0B3D91"/>
+        <text x="296" y="336" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Phase 2 · WeRWA live + Anchoring</text>
+        <text x="296" y="354" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">explorer · BSC anchor hourly/daily</text>
+        <text x="296" y="368" fill="#0B3D91" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.06em">GATE: LEGAL + ≥2 VALIDATOR NGOÀI HOLCO</text>
+
+        <!-- ══ Phase 3 (above) ══ -->
+        <line x1="440" y1="240" x2="440" y2="168" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <circle cx="440" cy="240" r="4" fill="#1c2b3a"/>
+        <text x="440" y="128" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Phase 3 · Truy xuất nguồn gốc</text>
+        <text x="440" y="146" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">TraceRecord hash · payload off-chain</text>
+
+        <!-- ══ Phase 4 (below) ══ -->
+        <line x1="584" y1="240" x2="584" y2="312" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <circle cx="584" cy="240" r="4" fill="#1c2b3a"/>
+        <text x="584" y="336" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Phase 4 · Token hóa tài sản</text>
+        <text x="584" y="354" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">escrow Soroban (audit gate) · eKYC</text>
+
+        <!-- ══ Phase 5a (above) ══ -->
+        <line x1="728" y1="240" x2="728" y2="168" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <circle cx="728" cy="240" r="4" fill="#1c2b3a"/>
+        <text x="728" y="128" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Phase 5a · DC Migration</text>
+        <text x="728" y="146" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">rolling quorum shift · rollback window</text>
+
+        <!-- ══ Phase 5b (below) ══ -->
+        <line x1="856" y1="240" x2="856" y2="312" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <circle cx="856" cy="240" r="4" fill="#1c2b3a"/>
+        <text x="856" y="336" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Phase 5b · HSM + GitLab</text>
+        <text x="856" y="354" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">HSM threshold · CI chuyển DC</text>
+
+        <!-- ══ legend ══ -->
+        <line x1="80" y1="396" x2="880" y2="396" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <circle cx="96" cy="416" r="4" fill="#1c2b3a"/>
+        <text x="110" y="420" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">build milestone</text>
+        <circle cx="228" cy="416" r="6" fill="#0B3D91"/>
+        <text x="244" y="420" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">phase có hard gate (legal / validator-distribution)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

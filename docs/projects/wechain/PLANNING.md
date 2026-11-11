@@ -48,6 +48,19 @@ Lý do build thay vì dùng chain có sẵn: cần mạng kín chỉ gồm valid
 
 **Lý do chọn Stellar private network thay vì Besu/Cosmos/Geth fork:** Stellar đưa thanh toán và phát hành tài sản vào tầng giao thức sẵn (native issuance, trustline, built-in DEX), dev nội bộ không phải viết, audit và bảo trì contract ERC-20. Yêu cầu ràng buộc của hệ sinh thái là "network kín, validator chỉ gồm đối tác trusted, dữ liệu được phép đọc trong network" — Stellar chạy được đúng mô hình này dạng private network với quorum set đóng. Mô hình issuer kiểm soát trustline (freeze/revoke) giữ quyền quản trị tài sản trong tay holding. Bị loại: Hyperledger Besu + QBFT (đã cân nhắc kỹ, phù hợp nhưng phải tự viết và audit contract token), Cosmos SDK (sinh cho chain công khai có staking), Geth fork (không ai bảo trì giúp).
 
+### Điểm mạnh của Stellar (highlights)
+
+1. **Payments-first protocol** — finality ~5 giây (one-ledger, không cần chờ confirmations), phí ~100 stroops/operation (≈ $0.00001); protocol sinh ra để di chuyển tiền, không phải để chạy computation.
+2. **Kiểm soát tài sản ở tầng giao thức** — trustline + AUTH_REQUIRED / AUTH_REVOCABLE / AUTH_CLAWBACK cho phép issuer approve/freeze/burn-back mà **không cần contract**: đúng mô hình quản trị tài sản của holding; AUTH_IMMUTABLE khóa policy vĩnh viễn khi đã chốt.
+3. **Built-in DEX** — đổi tài sản on-chain sẵn trong giao thức (orderbook-based), không cần deploy AMM contract cho WEC ↔ tài sản hệ sinh thái.
+4. **Custody là chuẩn ngành có tài liệu** — pooled accounts + muxed accounts (CAP-27), Sponsored Reserves (CAP-33, onboarding user không cần XLM), channel accounts (sequence pools) — tất cả được SDF document như pattern chính thức, không phải cộng đồng tự mò.
+5. **Ecosystem tooling duy trì tích cực bởi SDF (Apache-2.0)** — Anchor Platform (SEP-10/12/24/31), stellar/wallet-backend (reconciliation indexer), Stellar Disbursement Platform (bulk payout 10k/batch), SDK cho JS/Go/Java/Python/Rust — reuse 50–90% gateway của WeChain.
+6. **Observability first-class** — official Prometheus exporter + pre-built alerting rules + curated Grafana dashboards từ chính Stellar org; metrics endpoint đầy đủ tài liệu (`/info`, `/quorum`, `/metrics`).
+7. **Soroban — smart contract Rust hiện đại** — resource-metered theo design (CPU/memory/IO budget rõ ràng), Stellar Asset Contract bọc token chuẩn SEP-41; dùng đúng chỗ cần logic (escrow, vesting, trace validation), không lạm dụng.
+8. **Private network first-class** — standalone network được hỗ trợ chính thức: genesis root 100B XLM, fee/reserve điều chỉnh qua network config upgrade, loadgen + phương pháp benchmark công khai, quickstart để dev.
+9. **Proven 10+ năm ở quy mô thật** — mainnet từ 2014; failure mode đã được postmortem công khai (halt 15/05/2019 — 67 phút, có runbook khôi phục chính thức); quy trình CAP minh bạch, protocol upgrade có guide từng phiên bản.
+10. **Hiệu năng vận hành nhẹ** — SCP không PoW: validator chi phí compute thấp, không mining, không stake lock-up; phù hợp dev nội bộ chạy node.
+
 | Layer | Choice | Rationale |
 |-------|--------|-----------|
 | Ledger | Stellar private network (stellar-core) | Thanh toán + issuance native, quorum đóng, validator phân tán theo gate |
@@ -117,7 +130,7 @@ Member ──1:N──> Account ──1:N──> Transaction
 
 ## API Surface
 
-WeChain Gateway **2-plane** (sau review — tách theo blast radius):
+WeChain Gateway **2-plane** (sau review — tách theo blast radius). Sơ đồ trực quan: [diagram-architecture.html](diagram-architecture.html):
 
 ```
 App đại chúng (WeRWA, donate, shop, Ap Dramas...)
@@ -244,6 +257,8 @@ Fallback khi down: Plane A HA multi-instance; mất 1 validator quorum vẫn s�
 ---
 
 ## Phase Breakdown
+
+Sơ đồ lộ trình: [diagram-phases.html](diagram-phases.html).
 
 ### Phase 1: Network + WEC + Gateway (internal-only mode)
 - **Build:** Private Stellar network staging (5-node, production quorum shape) → production (5 validator, ≥2 cloud accounts/regions); history archive backend; cấp phát WEC (issuance flags + monetary policy chốt trước genesis); Gateway 2-plane (Plane A + B) + gateway DB + KMS + webhook dispatcher; KYC tối thiểu (SĐT + CCCD, flow ghi rõ); custodial wallet system theo design doc; **admin ops CLI** (member/account/issuance ops — minimal ops core); **monitoring + log aggregation deployment**; **WeRWA sandbox stub**; spec package: memo grammar v1, idempotency contract, actor map.

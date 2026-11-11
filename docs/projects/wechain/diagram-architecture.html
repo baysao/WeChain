@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeChain — Luồng hệ sinh thái</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f7f7f5;   /* bone */
+      --color-ink:     #1c2b3a;   /* navy-black */
+      --color-muted:   #44536b;   /* slate-navy */
+      --color-soft:    #5a6a82;
+      --color-accent:  #0B3D91;   /* primary navy */
+      --font-sans:     'Be Vietnam Pro', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Diagram Design</p>
+    <h1>WeChain — luồng settlement của hệ sinh thái AN PHÚ</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 648" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wechain-arch-title wechain-arch-desc">
+        <title id="wechain-arch-title">WeChain — luồng settlement hệ sinh thái</title>
+        <desc id="wechain-arch-desc">Apps hệ sinh thái gọi WeChain Gateway 2-plane; Plane A dẫn qua Horizon để settle trên Stellar private network, Plane B giữ custody và ký qua KMS; hash được neo lên BSC theo chu kỳ từ phase 2.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#44536b"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0B3D91"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1e4fa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f7f7f5"/>
+
+        <!-- ══ zones (before arrows) ══ -->
+        <!-- Gateway 2-plane zone -->
+        <rect x="288" y="176" width="368" height="304" rx="8" fill="rgba(28,43,58,0.02)" stroke="rgba(28,43,58,0.10)" stroke-width="0.8"/>
+        <rect x="368" y="180" width="208" height="12" rx="2" fill="#f7f7f5"/>
+        <text x="472" y="189" fill="#5a6a82" font-size="7" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.14em">WECHAIN GATEWAY · 2-PLANE</text>
+
+        <!-- ══ arrows (before nodes) ══ -->
+        <!-- apps → Plane A -->
+        <line x1="224" y1="288" x2="312" y2="288" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="232" y="270" width="72" height="12" rx="2" fill="#f7f7f5"/>
+        <text x="268" y="279" fill="#44536b" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS+JWT</text>
+
+        <!-- Plane A → Plane B (coordination) -->
+        <line x1="424" y1="328" x2="424" y2="352" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Plane A → Horizon -->
+        <line x1="632" y1="276" x2="744" y2="276" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="656" y="258" width="64" height="12" rx="2" fill="#f7f7f5"/>
+        <text x="688" y="267" fill="#44536b" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.06em">TX SUBMIT</text>
+
+        <!-- Plane B → KMS -->
+        <line x1="632" y1="404" x2="744" y2="404" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="664" y="386" width="56" height="12" rx="2" fill="#f7f7f5"/>
+        <text x="692" y="395" fill="#44536b" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SIGN OPS</text>
+
+        <!-- Horizon → Stellar -->
+        <line x1="800" y1="312" x2="800" y2="472" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="808" y="384" width="48" height="12" rx="2" fill="#f7f7f5"/>
+        <text x="832" y="393" fill="#44536b" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SETTLE</text>
+
+        <!-- KMS → Stellar -->
+        <line x1="864" y1="448" x2="864" y2="472" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Stellar → BSC (dashed anchor, phase 2) -->
+        <line x1="744" y1="516" x2="224" y2="516" stroke="#1e4fa8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+        <rect x="404" y="504" width="80" height="12" rx="2" fill="#f7f7f5"/>
+        <text x="444" y="513" fill="#1e4fa8" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ANCHOR HASH</text>
+
+        <!-- ══ nodes ══ -->
+        <!-- Apps (input) -->
+        <rect x="48" y="256" width="176" height="112" rx="6" fill="rgba(68,83,107,0.10)" stroke="#5a6a82" stroke-width="1"/>
+        <rect x="64" y="272" width="56" height="14" rx="2" fill="#5a6a82"/>
+        <text x="92" y="282" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">INPUT</text>
+        <text x="136" y="312" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Apps hệ sinh thái</text>
+        <text x="136" y="332" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">WeRWA · shop · donate</text>
+        <text x="136" y="346" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">Ap Dramas</text>
+
+        <!-- Plane A (backend) -->
+        <rect x="312" y="224" width="320" height="104" rx="6" fill="#ffffff" stroke="#1c2b3a" stroke-width="1"/>
+        <rect x="328" y="240" width="56" height="14" rx="2" fill="#1c2b3a"/>
+        <text x="356" y="250" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">PLANE A</text>
+        <text x="472" y="284" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Ledger Proxy</text>
+        <text x="472" y="304" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">stateless · HA · không PII</text>
+
+        <!-- Plane B (security) -->
+        <rect x="312" y="352" width="320" height="104" rx="6" fill="rgba(11,61,145,0.05)" stroke="rgba(11,61,145,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+        <rect x="328" y="368" width="56" height="14" rx="2" fill="#0B3D91"/>
+        <text x="356" y="378" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">PLANE B</text>
+        <text x="472" y="412" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Custody / Identity</text>
+        <text x="472" y="432" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">KYC · keys · signing · escrow</text>
+
+        <!-- Horizon (backend) -->
+        <rect x="744" y="224" width="176" height="88" rx="6" fill="#ffffff" stroke="#1c2b3a" stroke-width="1"/>
+        <text x="832" y="260" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Horizon API</text>
+        <text x="832" y="282" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">submit + read path</text>
+
+        <!-- KMS (external) -->
+        <rect x="744" y="360" width="176" height="88" rx="6" fill="rgba(28,43,58,0.03)" stroke="rgba(28,43,58,0.30)" stroke-width="1"/>
+        <text x="832" y="396" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">KMS / Vault</text>
+        <text x="832" y="418" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">key operations</text>
+
+        <!-- Stellar network (focal) -->
+        <rect x="744" y="472" width="176" height="88" rx="6" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="1.2"/>
+        <text x="832" y="508" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Stellar private network</text>
+        <text x="832" y="530" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">5 validators · quorum đóng</text>
+
+        <!-- BSC anchoring (optional/external, phase 2) -->
+        <rect x="48" y="472" width="176" height="88" rx="6" fill="rgba(28,43,58,0.02)" stroke="rgba(28,43,58,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="136" y="508" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">BSC hash anchoring</text>
+        <text x="136" y="530" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">hourly/daily · phase 2</text>
+
+        <!-- ══ legend ══ -->
+        <line x1="48" y1="600" x2="920" y2="600" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <rect x="48" y="616" width="12" height="12" fill="#ffffff" stroke="#1c2b3a" stroke-width="1"/>
+        <text x="68" y="626" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">backend</text>
+        <rect x="148" y="616" width="12" height="12" fill="rgba(11,61,145,0.05)" stroke="rgba(11,61,145,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="168" y="626" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">security boundary</text>
+        <rect x="296" y="616" width="12" height="12" fill="rgba(28,43,58,0.03)" stroke="rgba(28,43,58,0.30)" stroke-width="1"/>
+        <text x="316" y="626" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">external</text>
+        <rect x="404" y="616" width="12" height="12" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="1.2"/>
+        <text x="424" y="626" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">focal — settlement ledger</text>
+        <line x1="604" y1="622" x2="636" y2="622" stroke="#1e4fa8" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="644" y="626" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">dashed = anchor (phase 2)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
