@@ -130,7 +130,11 @@ Member ──1:N──> Account ──1:N──> Transaction
 
 ## API Surface
 
-WeChain Gateway **2-plane** (sau review — tách theo blast radius). Sơ đồ trực quan: [docs/projects/wechain/diagram-architecture.html](diagram-architecture.html):
+WeChain Gateway **2-plane** (sau review — tách theo blast radius).
+
+![Sơ đồ kiến trúc WeChain](diagram-architecture.png)
+
+*Sơ đồ tương tác (HTML): [docs/projects/wechain/diagram-architecture.html](diagram-architecture.html)*
 
 ```
 App đại chúng (WeRWA, donate, shop, Ap Dramas...)
@@ -258,7 +262,9 @@ Fallback khi down: Plane A HA multi-instance; mất 1 validator quorum vẫn s�
 
 ## Phase Breakdown
 
-Sơ đồ lộ trình: [docs/projects/wechain/diagram-phases.html](diagram-phases.html).
+![Lộ trình phase WeChain](diagram-phases.png)
+
+*Lộ trình tương tác (HTML): [docs/projects/wechain/diagram-phases.html](diagram-phases.html)*
 
 ### Phase 1: Network + WEC + Gateway (internal-only mode)
 - **Build:** Private Stellar network staging (5-node, production quorum shape) → production (5 validator, ≥2 cloud accounts/regions); history archive backend; cấp phát WEC (issuance flags + monetary policy chốt trước genesis); Gateway 2-plane (Plane A + B) + gateway DB + KMS + webhook dispatcher; KYC tối thiểu (SĐT + CCCD, flow ghi rõ); custodial wallet system theo design doc; **admin ops CLI** (member/account/issuance ops — minimal ops core); **monitoring + log aggregation deployment**; **WeRWA sandbox stub**; spec package: memo grammar v1, idempotency contract, actor map.
