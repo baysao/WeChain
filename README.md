@@ -4,7 +4,7 @@
 
 **Status:** Graduated (2026-11-11) — brief re-synthesized from PLANNING.md v2.1 + design doc v4 (post /paul:discover); supersedes the planning-stage contract previously at this path.
 **Type:** Application
-**Build location:** `apps/wechain/` (own git repo) · **PAUL input file:** `apps/wechain/wechain.md` (design doc v4)
+**Build location:** `apps/wechain/` (own git repo) · **PAUL input file:** `docs/projects/wechain/wechain.md` (design doc v4)
 **Skill Loadout:** PAUL (managed build), AEGIS (security audit after each large phase), external Soroban contract audit (phase-4 escrow), ui-ux-pro-max (console UI), /paul:discover (done — DISCOVERY.md)
 **Quality Gates:** test coverage 80%, AEGIS security scan, external contract audit (phase 4), quorum health (numeric thresholds), DR/restore drills quarterly, legal sign-off + three-condition validator-distribution gate (phase-2 entry), load tests (phases 1–2), WCAG AA (frontend)
 **Sources:** plan `docs/projects/wechain/PLANNING.md` (v2.1) · design doc `docs/projects/wechain/wechain.md` (v4, single source of truth for architecture) · discovery `docs/projects/wechain/DISCOVERY.md`
@@ -98,7 +98,7 @@ admin-cli member list ... ; admin-cli issuance new ...
 # API examples will live here as each route group ships (payment-contract.md governs shapes)
 ```
 
-Until then, the working surfaces are the design docs (`apps/wechain/wechain.md`, `docs/projects/wechain/`) and the PAUL workflow (`/paul:plan` inside `apps/wechain/`).
+Until then, the working surfaces are the design doc (`docs/projects/wechain/wechain.md`) and the PAUL workflow (`/paul:plan` inside `apps/wechain/`).
 
 ## Data Model
 
@@ -162,7 +162,7 @@ Stellar accounts/assets/trustlines/transactions with five domain entities: **Mem
 
 ## References
 
-* Design document v4 (PAUL input): `apps/wechain/wechain.md`
+* Design document v4 (PAUL input): `docs/projects/wechain/wechain.md`
 * Discovery: `docs/projects/wechain/DISCOVERY.md` (deep, 2026-11-11)
 * Plan v2.1: `docs/projects/wechain/PLANNING.md`
 * EGM brief + review: `docs/projects/wechain/concepts_brief.md`, `consolidated_review_report.md`
