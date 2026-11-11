@@ -23,13 +23,13 @@
 
 **[Major] Zero-decision leftovers inside phase-1 code files**: `errors/taxonomy` (Stellar outcome → gateway code mapping unspecified), `middleware/idempotency` (key format, replay window, replay response semantics), `trace/canonicalization` (encoding rules — the external-verifiability claim rests on it). Each needs a spec subsection before the file is written.
 
-**[Nit] Phase 0 path inconsistency** (`docs/designs/wechain.md` vs actual `docs/projects/wechain/wechain.md`); gates produce no named artifact (no `legal-signoff.md`, no validator-operator register); memo namespace registry, anchoring gas-funding policy, eKYC provider dependency missing.
+**[Nit] Phase 0 path inconsistency** (`docs/projects/wechain/wechain.md` vs actual `docs/projects/wechain/wechain.md`); gates produce no named artifact (no `legal-signoff.md`, no validator-operator register); memo namespace registry, anchoring gas-funding policy, eKYC provider dependency missing.
 
 ## egm-codebase-details findings
 
 **[Blocker] "No code in this document; schemas and interfaces only" is a promise the section does not keep** — no schema and no interface appears in the range; the Zero-Decision Rule explicitly lists "choosing a database schema" as a decision the implementer must not make. Either embed the five migration schemas or name the Phase 0 artifact that contains each, file by file; same for the payment contract.
 
-**[Major] Phase 0 points at `docs/designs/wechain.md`** — contradicts the document's actual location; readers will create a divergent copy.
+**[Major] Phase 0 points at `docs/projects/wechain/wechain.md`** — contradicts the document's actual location; readers will create a divergent copy.
 
 **[Major] WeRWA phase-1 stub referenced by Phase 2 but absent from the Phase 1 table.**
 
@@ -81,7 +81,7 @@
 2. **[OWNER]/gate mechanism under-applied**: the document's own convention (decisions gate dependent files) is violated by four-plus unmarked dependencies, and the numbered gate list omits both [OWNER] gates and several design-declared hard stops.
 3. **Phase-0 artifacts incomplete against Decision #16**: member lifecycle, permitted-flows statement, identity/JWKS spec, key ceremony, idempotency contract have no home.
 4. **Phase-1 file table has concrete holes**: WeRWA stub, members/assets migrations, CI files, Soroban RPC, admin-endpoint plane assignment, standby node config, runbook split by need-date.
-5. **Path self-contradiction**: `docs/designs/wechain.md` vs actual `docs/projects/wechain/wechain.md` (all three lenses hit it).
+5. **Path self-contradiction**: `docs/projects/wechain/wechain.md` vs actual `docs/projects/wechain/wechain.md` (all three lenses hit it).
 
 ## Strongest counter-arguments (per lens)
 

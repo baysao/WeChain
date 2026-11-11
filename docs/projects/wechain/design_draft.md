@@ -190,7 +190,7 @@ are written. No code in this document; schemas and interfaces only.
 | File | Rationale |
 |---|---|
 | `docs/projects/wechain/PLANNING.md` (update) | Fill Actor Map legal entities (Holco identity, VNeRM, Ap Dramas), WEC monetary policy values (cap, mint flow, initial distribution), issuance flags per asset class — every genesis-level decision lives here before any infra file |
-| `docs/designs/wechain.md` (new) | This design document, finalized (Step 6 of drafting) |
+| `docs/projects/wechain/wechain.md` (new) | This design document, finalized (Step 6 of drafting) |
 | `infra/network/quorum-spec.md` | Output of /paul:discover: quorum-set shape, threshold weights, backup-node role, go/no-go verdict — blocks all phase-1 network files |
 | `infra/network/genesis-config.yaml` | Genesis template: protocol version, WEC issuer account, initial distribution, fee config — wrong genesis on production is a chain restart |
 | `infra/network/passphrase-policy.md` | Per-environment network passphrases (dev/staging/prod) — safety-critical, named artifact |

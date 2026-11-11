@@ -208,7 +208,7 @@ Người dùng cuối không bao giờ thấy WeChain — UI của họ nằm �
 
 ### Design System
 
-Brand/design system sẵn của An Phú: SAP DESIGN.md base (`~/.agents/design-md/sap/DESIGN.md`) adapted theo directive 2026-11-08 cho nền tảng tài chính chuẩn chính phủ VN: primary navy `#0B3D91`, light-only UI, Be Vietnam Pro / IBM Plex Mono / Noto Serif (chỉ cho văn bản pháp lý), radii 4-8px, border 1px, shadow tối thiểu, bảng audit dày đặc. (Copy diagram hệ sinh thái + design system vào repo — tham chiếu Downloads/máy cá nhân là fragile reference.)
+Brand/design system sẵn của An Phú: SAP DESIGN.md base (SAP DESIGN.md base (lưu ngoài repo trong bộ design-md của agent)) adapted theo directive 2026-11-08 cho nền tảng tài chính chuẩn chính phủ VN: primary navy `#0B3D91`, light-only UI, Be Vietnam Pro / IBM Plex Mono / Noto Serif (chỉ cho văn bản pháp lý), radii 4-8px, border 1px, shadow tối thiểu, bảng audit dày đặc. (Ecosystem diagram đã copy vào repo: docs/projects/wechain/ecosystem.jpg — 2026-11-11; design system tokens còn cần copy sang console/design-system/ ở phase 2.)
 
 ### Key Views / Pages
 
@@ -357,8 +357,8 @@ Fallback khi down: Plane A HA multi-instance; mất 1 validator quorum vẫn s�
 ## References
 
 - EGM review brief: `projects/wechain/concepts_brief.md` (2026-11-11, 6 lenses)
-- Sơ đồ hệ sinh thái AN PHÚ: copy vào repo (nguồn hiện tại: `C:\Users\Dell\Downloads\2aOboRBaPC3qI73k1Hc95b0eAUqGpyMD7MiAYQy0.jpg`)
-- Design system: `~/.agents/design-md/sap/DESIGN.md` (SAP base, adapted 2026-11-08)
+- Ecosystem diagram: docs/projects/wechain/ecosystem.jpg (in-repo, 2026-11-11)
+- Design system: SAP DESIGN.md base (lưu ngoài repo trong bộ design-md của agent) (SAP base, adapted 2026-11-08)
 - Stellar docs: https://developers.stellar.org (private network, Soroban, Horizon, history archives, sponsorship/reserves)
 - Law 71/2025/QH15 (Digital Technology Industry): https://english.luatvietnam.vn/lawonthedigitaltechnologyindustryno71-2025-qh15datedjune142025ofthenationalassembly-405695-doc1.html
 - Hyperledger Besu (phương án đã cân nhắc và loại): https://besu.hyperledger.org

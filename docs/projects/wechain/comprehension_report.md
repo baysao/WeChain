@@ -41,7 +41,7 @@ The gating order is explicit: quorum spec blocks phase 1; the custody doc blocks
 
 **[Major] "No fiat on/off-ramp" versus "VND backing" pull in opposite directions.** Clarify whether "backing" means full redeemability (deferred), accounting-only pegging, or something else.
 
-**[Major] The design document's canonical path is self-inconsistent.** Phase 0 says the finalized design lives at `docs/designs/wechain.md`; this document sits at `docs/projects/wechain/wechain.md`. Correct the Phase 0 row or explain the two-file relationship.
+**[Major] The design document's canonical path is self-inconsistent.** Phase 0 says the finalized design lives at `docs/projects/wechain/wechain.md`; this document sits at `docs/projects/wechain/wechain.md`. Correct the Phase 0 row or explain the two-file relationship.
 
 **[Major] Phase 2 references a "phase-1 stub" that Phase 1 never creates.** `integrations/werwa/` — "Phase-1 stub becomes the real integration" — but the Phase 1 file table lists no WeRWA stub. Add it to Phase 1 or reword.
 
