@@ -61,6 +61,26 @@ Yêu cầu bất di bất dịch của WeChain: **mạng kín** (validator chỉ
 9. **Proven 10+ năm ở quy mô thật** — mainnet từ 2014; failure mode đã được postmortem công khai (halt 15/05/2019 — 67 phút, có runbook khôi phục chính thức); quy trình CAP minh bạch, protocol upgrade có guide từng phiên bản.
 10. **Hiệu năng vận hành nhẹ** — SCP không PoW: validator chi phí compute thấp, không mining, không stake lock-up; phù hợp dev nội bộ chạy node.
 
+### Chỉ số benchmark của Stellar (grounded)
+
+Các con số WeChain dùng làm ngưỡng thiết kế — grounded trong DISCOVERY.md, không phải con số marketing:
+
+| Chỉ số | Giá trị | Ghi chú / nguồn |
+|---|---|---|
+| **Ledger close (finality)** | ~5 giây | One-ledger — không chờ confirmations; là acceptance criterion phase 1 (synthetic harness: tx end-to-end ~5s, có điều kiện theo quorum design) |
+| **Throughput ceiling mặc định** | ~1.000 ops/ledger ≈ **200 ops/s** | Ceiling của network config, **không phải hard limit** — nâng qua network config upgrade (vote validators) |
+| **Validated throughput** | = loadgen pass | Phương pháp đo: stellar/supercluster missions (`MaxTPSClassic` / `Mixed`) — "validated" nghĩa là loadgen pass, không guess |
+| **Phí giao dịch** | ~100 stroops/op ≈ **$0.00001** | Fee floor + base reserve là **consensus parameters** — private net vote hạ xuống được qua `/upgrades` |
+| **Base reserve** | 0.5 XLM/account (điều chỉnh được) | `basereserve=0` safety UNCERTAIN → staging-validate small nonzero (DISCOVERY §4) |
+| **Horizon ingest đầu tiên** | ~5–6 phút sau genesis | Chờ checkpoint đầu — không phải bug (xem Gotchas) |
+| **Archive checkpoint chu kỳ** | ~11 phút | Ngưỡng alert archive staleness; node không với được archive là không sync |
+| **Block-lag alert** | 10s warn / 60s page | Ngưỡng số cụ thể cho Prometheus alerting (phase 1 production) |
+| **RTO rejoin từ archive** | phút → 1 giờ | Node wipe-and-rejoin drill trong acceptance harness phase 1 |
+| **Failure mode đã đo** | Halt 15/05/2019 — **67 phút**, khôi phục đủ | Postmortem công khai + runbook chính thức; quy trình CAP minh bạch từ 2014 |
+| **Genesis root (standalone)** | 100B XLM | Sweep vào multi-sig distribution account ngay genesis — trước bất kỳ tx nào khác |
+
+> Quy tắc dùng số: **"validated throughput" chỉ nhận khi supercluster loadgen pass trên staging 6-node** (gate 0). Mọi con số trên là ceiling/reference — phase 1 đo lại trên staging trước khi lock SLA. Chi tiết: [docs/projects/wechain/DISCOVERY.md](docs/projects/wechain/DISCOVERY.md) §4.
+
 ## Stack
 
 | Layer | Choice |
