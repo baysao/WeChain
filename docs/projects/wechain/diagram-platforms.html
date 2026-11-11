@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeChain — Vì sao Stellar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f7f7f5;
+      --color-ink:     #1c2b3a;
+      --color-muted:   #44536b;
+      --color-soft:    #5a6a82;
+      --color-accent:  #0B3D91;
+      --font-sans:     'Be Vietnam Pro', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'IBM Plex Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · Diagram Design</p>
+    <h1>Vì sao chọn Stellar — 6 ứng viên, 1 chọn, 1 fallback</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wechain-platforms-title wechain-platforms-desc">
+        <title id="wechain-platforms-title">Vì sao chọn Stellar</title>
+        <desc id="wechain-platforms-desc">Sáu ứng viên nền tảng được đối chiếu với năm yêu cầu bất di bất dịch của WeChain: Stellar được chọn, Postgres hash-chain là fallback chỉ định, bốn ứng viên còn lại bị loại.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#44536b"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f7f7f5"/>
+
+        <!-- arrows first: 6 fan connectors, mid-x spaced ≥12px -->
+        <path d="M 320,240 H 368 Q 376,240 376,232 V 88 Q 376,80 384,80 H 448" fill="none" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 320,264 H 380 Q 388,264 388,256 V 172 Q 388,164 396,164 H 448" fill="none" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 320,288 H 392 Q 400,288 400,280 V 256 Q 400,248 408,248 H 448" fill="none" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 320,312 H 404 Q 412,312 412,318 V 326 Q 412,332 420,332 H 448" fill="none" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 320,336 H 416 Q 424,336 424,344 V 408 Q 424,416 432,416 H 448" fill="none" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 320,360 H 428 Q 436,360 436,368 V 492 Q 436,500 444,500 H 448" fill="none" stroke="#44536b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- requirements node (input) -->
+        <rect x="48" y="224" width="272" height="160" rx="6" fill="rgba(68,83,107,0.10)" stroke="#5a6a82" stroke-width="1"/>
+        <text x="184" y="256" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Yêu cầu bất di bất dịch</text>
+        <text x="184" y="284" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">mạng kín · kiểm soát issuance</text>
+        <text x="184" y="302" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">phí ~0 · custodial gateway</text>
+        <text x="184" y="320" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">ops gánh bởi dev nội bộ</text>
+
+        <!-- 1. Stellar (focal — chosen) -->
+        <rect x="448" y="48" width="416" height="64" rx="6" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="1.2"/>
+        <rect x="464" y="60" width="48" height="14" rx="2" fill="#0B3D91"/>
+        <text x="488" y="70" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">CHỌN</text>
+        <text x="664" y="80" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Stellar — private network</text>
+        <text x="664" y="100" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">issuance + AUTH flags native · reuse 50–90% · ops nhẹ nhất</text>
+
+        <!-- 2. Besu -->
+        <rect x="448" y="132" width="416" height="64" rx="6" fill="rgba(28,43,58,0.03)" stroke="rgba(28,43,58,0.30)" stroke-width="1"/>
+        <rect x="464" y="144" width="48" height="14" rx="2" fill="#5a6a82"/>
+        <text x="488" y="154" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">LOẠI</text>
+        <text x="664" y="164" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Hyperledger Besu (QBFT)</text>
+        <text x="664" y="184" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">mọi token = tự viết + audit Solidity contract</text>
+
+        <!-- 3. Cosmos -->
+        <rect x="448" y="216" width="416" height="64" rx="6" fill="rgba(28,43,58,0.03)" stroke="rgba(28,43,58,0.30)" stroke-width="1"/>
+        <rect x="464" y="228" width="48" height="14" rx="2" fill="#5a6a82"/>
+        <text x="488" y="238" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">LOẠI</text>
+        <text x="664" y="248" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Cosmos SDK (appchain)</text>
+        <text x="664" y="268" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">framework cho public staking · custom Go nhiều nhất</text>
+
+        <!-- 4. Fabric -->
+        <rect x="448" y="300" width="416" height="64" rx="6" fill="rgba(28,43,58,0.03)" stroke="rgba(28,43,58,0.30)" stroke-width="1"/>
+        <rect x="464" y="312" width="48" height="14" rx="2" fill="#5a6a82"/>
+        <text x="488" y="322" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">LOẠI</text>
+        <text x="664" y="332" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Hyperledger Fabric</text>
+        <text x="664" y="352" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">chaincode không asset semantics · day-2 ops nặng</text>
+
+        <!-- 5. Public chain -->
+        <rect x="448" y="384" width="416" height="64" rx="6" fill="rgba(28,43,58,0.03)" stroke="rgba(28,43,58,0.30)" stroke-width="1"/>
+        <rect x="464" y="396" width="48" height="14" rx="2" fill="#5a6a82"/>
+        <text x="488" y="406" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">LOẠI</text>
+        <text x="664" y="416" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Public chain (BSC / Ethereum / Solana)</text>
+        <text x="664" y="436" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">phá vỡ mạng kín · tx graph công khai hoàn toàn</text>
+
+        <!-- 6. Postgres fallback (dashed) -->
+        <rect x="448" y="468" width="416" height="64" rx="6" fill="rgba(28,43,58,0.02)" stroke="rgba(28,43,58,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect x="464" y="480" width="80" height="14" rx="2" fill="#44536b"/>
+        <text x="504" y="490" fill="#f7f7f5" font-size="8" font-family="'IBM Plex Mono', monospace" text-anchor="middle" letter-spacing="0.1em">FALLBACK</text>
+        <text x="664" y="500" fill="#1c2b3a" font-size="12" font-weight="600" font-family="'Be Vietnam Pro', sans-serif" text-anchor="middle">Postgres + hash-chain audit table</text>
+        <text x="664" y="520" fill="#5a6a82" font-size="9" font-family="'IBM Plex Mono', monospace" text-anchor="middle">same trust · ~1/5 chi phí · kích hoạt khi gate fail</text>
+
+        <!-- legend -->
+        <line x1="48" y1="576" x2="912" y2="576" stroke="rgba(28,43,58,0.12)" stroke-width="1"/>
+        <rect x="64" y="592" width="12" height="12" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="1.2"/>
+        <text x="84" y="602" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">được chọn</text>
+        <rect x="164" y="592" width="12" height="12" fill="rgba(28,43,58,0.02)" stroke="rgba(28,43,58,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="184" y="602" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">fallback chỉ định (DD#12)</text>
+        <rect x="344" y="592" width="12" height="12" fill="rgba(28,43,58,0.03)" stroke="rgba(28,43,58,0.30)" stroke-width="1"/>
+        <text x="364" y="602" fill="#44536b" font-size="9" font-family="'Be Vietnam Pro', sans-serif">bị loại — chi tiết trong bảng Why Stellar bên dưới</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

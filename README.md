@@ -25,9 +25,17 @@ WeChain gives five business blocks of the AN PHÚ ecosystem (An Phú VIFC/WeRWA,
 
 The chain-first choice is recorded as a **strategic commitment** (owner decision 2026-11-11) at known trust/cost parity with a Postgres hash-chain fallback through phase 2 — with an automatic DB-first fallback if the validator-distribution gate fails at its deadline. Gate 0 is a measured verdict: a 2-week ops spike (`ops-spike-results.md`). Pre-gate, the ledger defends against app teams and outsiders, not against the operator; post-gate residual centralized powers (issuance, KMS administration) are named with compensating controls.
 
+![WeChain — đường đi gate & fallback](docs/projects/wechain/diagram-gates.png)
+
+*Đường đi gate & fallback: gate nào fail (ops spike hoặc legal + validator-distribution) thì DB-first fallback kích hoạt tự động — sơ đồ tương tác: [docs/projects/wechain/diagram-gates.html](docs/projects/wechain/diagram-gates.html)*
+
 ## Why Stellar — Platform Comparison
 
 Yêu cầu bất di bất dịch của WeChain: **mạng kín** (validator chỉ gồm đối tác trusted), **kiểm soát toàn bộ phát hành tài sản**, **phí giao dịch gần bằng 0**, **custodial gateway cho consumer**, và **ops gánh được bởi dev nội bộ**. So sánh theo đúng các tiêu chí đó:
+
+![Vì sao chọn Stellar](docs/projects/wechain/diagram-platforms.png)
+
+*Tóm tắt kết luận — chi tiết pros/cons trong bảng bên dưới (sơ đồ tương tác: [docs/projects/wechain/diagram-platforms.html](docs/projects/wechain/diagram-platforms.html))*
 
 | Platform | Điểm lợi (Pros) | Điểm hại (Cons) | Fit cho WeChain |
 |---|---|---|---|
