@@ -20,7 +20,7 @@ This repo holds design artifacts only — no source code exists yet. The quickes
 
 WeChain gives five business blocks of the AN PHÚ ecosystem (An Phú VIFC/WeRWA, An Phú Holding, An Phú Media, AICap, Deti) one shared transaction infrastructure: a private Stellar network (closed quorum, threshold 4/5), a central token WEC issued as a credit asset, a two-plane API gateway apps call instead of touching the ledger, on-chain asset tokenization (IP, energy certificates, RWA), and hash-anchored traceability for agri-food supply chains with BSC tamper-evidence from phase 2.
 
-![AN PHÚ ecosystem diagram](docs/projects/wechain/ecosystem.jpg)
+
 *Hệ sinh thái AN PHÚ — WeChain là lớp hạ tầng chung nằm dưới 5 khối (sơ đồ đầy đủ: [docs/projects/wechain/ecosystem.jpg](docs/projects/wechain/ecosystem.jpg))*
 
 The chain-first choice is recorded as a **strategic commitment** (owner decision 2026-11-11) at known trust/cost parity with a Postgres hash-chain fallback through phase 2 — with an automatic DB-first fallback if the validator-distribution gate fails at its deadline. Gate 0 is a measured verdict: a 2-week ops spike (`ops-spike-results.md`). Pre-gate, the ledger defends against app teams and outsiders, not against the operator; post-gate residual centralized powers (issuance, KMS administration) are named with compensating controls.
